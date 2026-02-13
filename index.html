@@ -962,69 +962,9 @@
             );
         }
 
-        // Google OAuth Configuration
-        const GOOGLE_CLIENT_ID = '711960761779-tq16sr1i9bv7mg034ah65g2at8f1rt5a.apps.googleusercontent.com'; // Replace with your actual Client ID
-        const SCOPES = 'https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.labels';
-
-        // Login Component with Real Google OAuth
-        function Login({ onLogin }) {
-            const [loading, setLoading] = useState(false);
-            const [error, setError] = useState(null);
-
-            useEffect(() => {
-                // Initialize Google API
-                const initGoogleAuth = () => {
-                    if (window.gapi) {
-                        window.gapi.load('client:auth2', () => {
-                            window.gapi.client.init({
-                                clientId: GOOGLE_CLIENT_ID,
-                                scope: SCOPES,
-                                discoveryDocs: ['https://www.googleapis.com/discovery/v1/apis/gmail/v1/rest']
-                            }).then(() => {
-                                console.log('Google API initialized');
-                            }).catch((error) => {
-                                console.error('Error initializing Google API:', error);
-                                setError('Failed to initialize Google authentication');
-                            });
-                        });
-                    }
-                };
-
-                // Wait for gapi to load
-                if (window.gapi) {
-                    initGoogleAuth();
-                } else {
-                    window.addEventListener('load', initGoogleAuth);
-                    return () => window.removeEventListener('load', initGoogleAuth);
-                }
-            }, []);
-
-            const handleGoogleLogin = async () => {
-                setLoading(true);
-                setError(null);
-
-                try {
-                    // Check if Client ID is configured
-                    if (GOOGLE_CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE') {
-                        // Demo mode - show instructions
-                        alert('⚠️ Google OAuth Not Configured\n\nTo use real Google login:\n\n1. Get a Google Client ID from console.cloud.google.com\n2. Replace GOOGLE_CLIENT_ID in the code\n3. Reload the page\n\nFor now, using demo mode...');
-                        
-                        setTimeout(() => {
-                            onLogin({
-                                email: "demo@yourcompany.com",
-                                name: "Demo User",
-                                accessToken: null
-                            });
-                        }, 1000);
-                        return;
-                    }
-
-                    // Real OAuth flow
-                    const auth = window.gapi.auth2.getAuthInstance();
-                    const googleUser = await auth.signIn({
-                        prompt: 'consent',
-                        scope: SCOPES
-                    });
+       
+               
+                  
 
                     const profile = googleUser.getBasicProfile();
                     const authResponse = googleUser.getAuthResponse();
