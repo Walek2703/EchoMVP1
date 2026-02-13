@@ -9,8 +9,6 @@
     <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <script src="https://apis.google.com/js/api.js"></script>
     <style>
         :root {
             --cream: #E8D7BE;
@@ -962,35 +960,20 @@
             );
         }
 
-       
-               
-                  
+        // Login Component
+        function Login({ onLogin }) {
+            const [loading, setLoading] = useState(false);
 
-                    const profile = googleUser.getBasicProfile();
-                    const authResponse = googleUser.getAuthResponse();
-
-                    // Success - pass user data to app
+            const handleGoogleLogin = async () => {
+                setLoading(true);
+                
+                // Simulate OAuth flow
+                setTimeout(() => {
                     onLogin({
-                        email: profile.getEmail(),
-                        name: profile.getName(),
-                        picture: profile.getImageUrl(),
-                        accessToken: authResponse.access_token,
-                        googleUser: googleUser
+                        email: "demo@yourcompany.com",
+                        name: "Demo User"
                     });
-
-                } catch (error) {
-                    console.error('Google login error:', error);
-                    
-                    if (error.error === 'popup_closed_by_user') {
-                        setError('Login cancelled. Please try again.');
-                    } else if (error.error === 'access_denied') {
-                        setError('Access denied. Echo needs Gmail read permissions to work.');
-                    } else {
-                        setError('Login failed. Please check console for details.');
-                    }
-                    
-                    setLoading(false);
-                }
+                }, 1500);
             };
 
             return (
@@ -1007,20 +990,6 @@
                         <h1 className="login-title">Welcome to Echo</h1>
                         <p className="login-subtitle">Your inbox tells you what docs you should write.</p>
                         
-                        {error && (
-                            <div style={{
-                                padding: '1rem',
-                                background: 'var(--red-light)',
-                                border: '1px solid var(--red)',
-                                borderRadius: '8px',
-                                marginBottom: '1rem',
-                                color: 'var(--red)',
-                                fontSize: '0.875rem'
-                            }}>
-                                {error}
-                            </div>
-                        )}
-                        
                         <button className="btn-google" onClick={handleGoogleLogin} disabled={loading}>
                             <svg width="20" height="20" viewBox="0 0 20 20">
                                 <path fill="#4285F4" d="M19.6 10.23c0-.82-.1-1.42-.25-2.05H10v3.72h5.5c-.15.96-.74 2.31-2.04 3.22v2.45h3.16c1.89-1.73 2.98-4.3 2.98-7.34z"/>
@@ -1035,22 +1004,6 @@
                             🔒 <strong>Echo only reads support-related emails.</strong><br/>
                             Nothing is sent or changed. We only need read-only access to detect patterns in your support conversations.
                         </div>
-
-                        {GOOGLE_CLIENT_ID === 'YOUR_GOOGLE_CLIENT_ID_HERE' && (
-                            <div style={{
-                                marginTop: '1rem',
-                                padding: '0.75rem',
-                                background: 'var(--blue-light)',
-                                border: '1px solid #B3D9FF',
-                                borderRadius: '8px',
-                                fontSize: '0.8125rem',
-                                color: 'var(--blue)',
-                                textAlign: 'left'
-                            }}>
-                                <strong>ℹ️ Demo Mode</strong><br/>
-                                Configure Google Client ID to enable real authentication.
-                            </div>
-                        )}
                     </div>
                 </div>
             );
